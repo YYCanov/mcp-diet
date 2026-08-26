@@ -1,0 +1,6 @@
+{
+  "connection": {
+    "transport": "stdio",
+    "command": "npx -y @modelcontextprotocol/server-everything"
+  }
+}

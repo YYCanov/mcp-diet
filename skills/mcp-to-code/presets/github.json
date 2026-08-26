@@ -1,0 +1,9 @@
+{
+  "name": "github",
+  "title": "GitHub — репозитории, issues, PR",
+  "auth": "oauth_or_pat",
+  "introspect_cmd": "python3 scripts/introspect.py --name github --cmd \"npx -y mcp-remote https://api.githubcopilot.com/mcp/\"",
+  "notes": "Вариант с PAT-токеном без браузера: --url https://api.githubcopilot.com/mcp/ --header \"Authorization: Bearer $GITHUB_PAT\"",
+  "docs": "https://github.com/github/github-mcp-server",
+  "disclaimer": "Эндпоинты и пакеты меняются. Если не работает — возьми актуальное подключение из docs (ссылка выше), поправь этот файл и пришли PR."
+}

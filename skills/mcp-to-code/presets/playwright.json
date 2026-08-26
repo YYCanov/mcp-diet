@@ -1,0 +1,9 @@
+{
+  "name": "playwright",
+  "title": "Playwright — браузер: клики, скриншоты, тесты",
+  "auth": "none",
+  "introspect_cmd": "python3 scripts/introspect.py --name playwright --cmd \"npx -y @playwright/mcp@latest\"",
+  "notes": "Локальный stdio-сервер, авторизация не нужна. Много тулов — идеальный кандидат на диету.",
+  "docs": "https://github.com/microsoft/playwright-mcp",
+  "disclaimer": "Эндпоинты и пакеты меняются. Если не работает — возьми актуальное подключение из docs (ссылка выше), поправь этот файл и пришли PR."
+}

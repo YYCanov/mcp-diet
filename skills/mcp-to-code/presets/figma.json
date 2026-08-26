@@ -1,0 +1,9 @@
+{
+  "name": "figma",
+  "title": "Figma — дизайны, компоненты, код из макетов",
+  "auth": "oauth",
+  "introspect_cmd": "python3 scripts/introspect.py --name figma --cmd \"npx -y mcp-remote https://mcp.figma.com/mcp\"",
+  "notes": "Официальный remote-сервер. Для Dev Mode есть локальный вариант — см. доку.",
+  "docs": "https://developers.figma.com",
+  "disclaimer": "Эндпоинты и пакеты меняются. Если не работает — возьми актуальное подключение из docs (ссылка выше), поправь этот файл и пришли PR."
+}

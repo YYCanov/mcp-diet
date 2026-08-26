@@ -1,0 +1,9 @@
+{
+  "name": "linear",
+  "title": "Linear — задачи и проекты",
+  "auth": "oauth",
+  "introspect_cmd": "python3 scripts/introspect.py --name linear --cmd \"npx -y mcp-remote https://mcp.linear.app/mcp\"",
+  "notes": "Официальный сервер, OAuth в браузере.",
+  "docs": "https://linear.app/docs/mcp",
+  "disclaimer": "Эндпоинты и пакеты меняются. Если не работает — возьми актуальное подключение из docs (ссылка выше), поправь этот файл и пришли PR."
+}

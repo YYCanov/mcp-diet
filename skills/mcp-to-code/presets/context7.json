@@ -1,0 +1,9 @@
+{
+  "name": "context7",
+  "title": "Context7 — актуальная документация библиотек",
+  "auth": "api_key_optional",
+  "introspect_cmd": "python3 scripts/introspect.py --name context7 --cmd \"npx -y @upstash/context7-mcp\"",
+  "notes": "Работает без ключа (с лимитами). Ключ передаётся через env CONTEXT7_API_KEY — см. доку.",
+  "docs": "https://github.com/upstash/context7",
+  "disclaimer": "Эндпоинты и пакеты меняются. Если не работает — возьми актуальное подключение из docs (ссылка выше), поправь этот файл и пришли PR."
+}

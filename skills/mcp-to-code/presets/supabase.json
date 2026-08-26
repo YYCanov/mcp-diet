@@ -1,0 +1,9 @@
+{
+  "name": "supabase",
+  "title": "Supabase — база, миграции, edge functions",
+  "auth": "oauth",
+  "introspect_cmd": "python3 scripts/introspect.py --name supabase --cmd \"npx -y mcp-remote https://mcp.supabase.com/mcp\"",
+  "notes": "Официальный remote-сервер. Для CI есть вариант с access-token — см. доку.",
+  "docs": "https://supabase.com/docs/guides/getting-started/mcp",
+  "disclaimer": "Эндпоинты и пакеты меняются. Если не работает — возьми актуальное подключение из docs (ссылка выше), поправь этот файл и пришли PR."
+}

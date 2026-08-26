@@ -1,0 +1,9 @@
+{
+  "name": "stripe",
+  "title": "Stripe — платежи, клиенты, инвойсы",
+  "auth": "oauth_or_key",
+  "introspect_cmd": "python3 scripts/introspect.py --name stripe --cmd \"npx -y mcp-remote https://mcp.stripe.com\"",
+  "notes": "Вариант с API-ключом: --url https://mcp.stripe.com --header \"Authorization: Bearer $STRIPE_SECRET_KEY\". С write-тулами предельно осторожно.",
+  "docs": "https://docs.stripe.com/mcp",
+  "disclaimer": "Эндпоинты и пакеты меняются. Если не работает — возьми актуальное подключение из docs (ссылка выше), поправь этот файл и пришли PR."
+}

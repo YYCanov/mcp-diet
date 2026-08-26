@@ -1,0 +1,9 @@
+{
+  "name": "sentry",
+  "title": "Sentry — ошибки и трейсы",
+  "auth": "oauth",
+  "introspect_cmd": "python3 scripts/introspect.py --name sentry --cmd \"npx -y mcp-remote https://mcp.sentry.dev/mcp\"",
+  "notes": "Официальный сервер, OAuth в браузере.",
+  "docs": "https://docs.sentry.io/product/sentry-mcp/",
+  "disclaimer": "Эндпоинты и пакеты меняются. Если не работает — возьми актуальное подключение из docs (ссылка выше), поправь этот файл и пришли PR."
+}

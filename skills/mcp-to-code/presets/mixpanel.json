@@ -1,0 +1,9 @@
+{
+  "name": "mixpanel",
+  "title": "Mixpanel — продуктовая аналитика",
+  "auth": "oauth",
+  "introspect_cmd": "python3 scripts/introspect.py --name mixpanel --cmd \"npx -y mcp-remote https://mcp.mixpanel.com/mcp\"",
+  "notes": "Официальный сервер. OAuth в браузере. Есть EU/IN эндпоинты — см. доку.",
+  "docs": "https://docs.mixpanel.com/docs/mcp",
+  "disclaimer": "Эндпоинты и пакеты меняются. Если не работает — возьми актуальное подключение из docs (ссылка выше), поправь этот файл и пришли PR."
+}
