@@ -36,14 +36,28 @@ async def introspect_stdio(cmd: str):
             return result.tools
 
 
+def _http_transport(url: str, headers: dict):
+    """Контекст Streamable HTTP, совместимый со старым и новым mcp.
+
+    До 2.x: streamablehttp_client(url, headers=...).
+    В 2.x функцию переименовали в streamable_http_client И убрали у неё
+    параметр headers — заголовки теперь передаются внутри http_client,
+    который надо собрать отдельно через create_mcp_http_client.
+    """
+    from mcp.client import streamable_http as sh
+
+    if hasattr(sh, "streamablehttp_client"):
+        return sh.streamablehttp_client(url, headers=headers or None)
+
+    client = sh.create_mcp_http_client(headers=headers or None)
+    return sh.streamable_http_client(url, http_client=client)
+
+
 async def introspect_http(url: str, headers: dict):
     from mcp import ClientSession
-    try:
-        from mcp.client.streamable_http import streamablehttp_client
-    except ImportError:  # новые версии mcp переименовали клиент
-        from mcp.client.streamable_http import streamable_http_client as streamablehttp_client
 
-    async with streamablehttp_client(url, headers=headers or None) as (read, write, _):
+    async with _http_transport(url, headers) as streams:
+        read, write = streams[0], streams[1]
         async with ClientSession(read, write) as session:
             await session.initialize()
             result = await session.list_tools()
@@ -83,8 +97,26 @@ def main():
             "используй вариант с токеном (--url + --header), см. README раздел 'Авторизация'."
         )
     except Exception as e:
-        sys.exit(f"Не удалось подключиться: {type(e).__name__}: {e}\n"
-                 "Чек-лист: команда/URL верные? токен не протух? node установлен (для npx)?")
+        # ExceptionGroup из TaskGroup печатает только "unhandled errors" и
+        # прячет настоящую причину — разворачиваем вложенные исключения.
+        def _flatten(exc, depth=0):
+            pad = "  " * depth
+            out = [f"{pad}{type(exc).__name__}: {exc}"]
+            # Полезная нагрузка ошибки протокола (код и текст от сервера) лежит
+            # в атрибутах, а не в str() — без неё сообщение бесполезно.
+            for attr in ("error", "code", "message", "data"):
+                val = getattr(exc, attr, None)
+                if val not in (None, ""):
+                    out.append(f"{pad}  {attr}: {val}")
+            for sub in getattr(exc, "exceptions", None) or []:
+                out += _flatten(sub, depth + 1)
+            cause = getattr(exc, "__cause__", None)
+            if cause is not None and cause is not exc:
+                out += _flatten(cause, depth + 1)
+            return out
+
+        sys.exit("Не удалось подключиться:\n" + "\n".join(_flatten(e)) +
+                 "\nЧек-лист: команда/URL верные? токен не протух? node установлен (для npx)?")
 
     dump = {
         "server": args.name,

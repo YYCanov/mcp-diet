@@ -73,8 +73,22 @@ python3 -c "from mcp_sdk.<server> import tools as s; print(s.<безопасны
 4. Секреты — только через переменные окружения, никогда не хардкодь в код.
 
 ## Типовые ошибки
-- `ImportError: streamablehttp_client` — старая/новая версия mcp; скрипты уже совместимы,
-  просто обнови файлы из этого скилла.
+- `ImportError: streamablehttp_client` или `TypeError: ... unexpected keyword argument
+  'headers'` — разные версии mcp. В 2.x клиент переименован в `streamable_http_client`
+  И потерял параметр `headers`: заголовки собираются в отдельный `http_client` через
+  `create_mcp_http_client`. Скрипты выбирают форму по `hasattr`, просто обнови файлы
+  из этого скилла.
+- `CancelledError: Cancelled via cancel scope` на первом же вызове тула по HTTP —
+  признак того, что рантайм переиспользует цикл и входит в контекст в одной задаче,
+  а выходит в другой. anyio привязывает cancel scope к задаче, поэтому так нельзя.
+  В `_runtime.py` для этого заведён вечный цикл в демон-потоке и задача-воркер на
+  сервер; не «упрощай» его обратно на `run_until_complete`.
+- `ExceptionGroup: unhandled errors in a TaskGroup` — само по себе ничего не говорит.
+  `introspect.py` разворачивает вложенные исключения; если видишь только эту строку,
+  у тебя старая версия скрипта.
+- Диагностика удалённого MCP через `curl` обманчива: сервер может отвечать
+  `401 invalid_token` на запрос без заголовка `mcp-protocol-version`, даже когда
+  ключ верный. Проверяй python-клиентом.
 - Пустая env-переменная — рантайм скажет, какую именно надо `export`.
 - npm SSL ошибки в песочнице: `npm config set strict-ssl false` (только для песочницы).
 - Таймаут при OAuth — см. блок про облачную песочницу выше.
